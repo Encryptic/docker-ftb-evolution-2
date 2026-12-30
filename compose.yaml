@@ -1,0 +1,23 @@
+services:
+  minecraft:
+    build: .
+    image: ftb-evolution-2:1.13.2
+    ports:
+      - "25565:25565"
+    environment:
+      # Change to "TRUE" to accept https://aka.ms/MinecraftEULA
+      EULA: "FALSE"
+      MEMORY: 8G
+      # PROP_MOTD: My FTB Evolution 2 server
+      # PROP_WHITE_LIST: "true"
+    volumes:
+      - data:/data
+    # Both are needed for the server console (docker compose attach minecraft)
+    stdin_open: true
+    tty: true
+    # Gives the server time to save the world on shutdown
+    stop_grace_period: 2m
+    restart: unless-stopped
+
+volumes:
+  data:
